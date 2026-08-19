@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Doctors - CityCare Hospital</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  {% include '_navbar.html' %}
+  {% include '_flash.html' %}
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Doctors</h2>
+        <p>Meet our team of experienced and dedicated specialists.</p>
+      </div>
+
+      <form class="search-bar" method="GET" action="{{ url_for('doctors') }}">
+        <input type="text" name="search" placeholder="Search by name or specialization..." value="{{ search }}">
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+
+      {% if doctors %}
+        <div class="doctors-grid">
+          {% for doc in doctors %}
+          <div class="doctor-card">
+            <div class="doctor-avatar">{{ doc['name'][0] }}</div>
+            <h3>{{ doc['name'] }}</h3>
+            <p class="doctor-specialization">{{ doc['specialization'] }}</p>
+            <div class="doctor-info">
+              <p><span>Experience:</span> <strong>{{ doc['experience'] }} years</strong></p>
+              <p><span>Available:</span> <strong>{{ doc['available_days'] }}</strong></p>
+              <p><span>Fee:</span> <strong>₹{{ doc['fee'] }}</strong></p>
+            </div>
+            {% if session.get('patient_id') %}
+              <a href="{{ url_for('appointment', doctor_id=doc['id']) }}" class="btn btn-primary btn-block">Book Appointment</a>
+            {% else %}
+              <a href="{{ url_for('login') }}" class="btn btn-primary btn-block">Login to Book</a>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <div class="icon">🔍</div>
+          <p>No doctors found matching your search.</p>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  {% include '_footer.html' %}
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

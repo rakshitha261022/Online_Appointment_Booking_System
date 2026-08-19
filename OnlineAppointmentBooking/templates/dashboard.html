@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - CityCare Hospital</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  {% include '_navbar.html' %}
+
+  <div class="dashboard-header">
+    <div class="container">
+      <h1>Welcome, {{ patient['name'] }} 👋</h1>
+      <p>Here's an overview of your appointments and profile.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    {% include '_flash.html' %}
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <div class="stat-info">
+          <h3>{{ total_appointments }}</h3>
+          <p>Total Appointments</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⏳</div>
+        <div class="stat-info">
+          <h3>{{ upcoming_appointments|length }}</h3>
+          <p>Upcoming Appointments</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">👤</div>
+        <div class="stat-info">
+          <h3>{{ patient['name'] }}</h3>
+          <p>Your Profile</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-bottom:30px;">
+      <a href="{{ url_for('appointment') }}" class="btn btn-primary">+ Book New Appointment</a>
+    </div>
+
+    <div class="dashboard-section">
+      <h2>Upcoming Appointments</h2>
+      {% if upcoming_appointments %}
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Doctor</th>
+                <th>Specialization</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for a in upcoming_appointments %}
+              <tr>
+                <td>{{ a['doctor_name'] }}</td>
+                <td>{{ a['specialization'] }}</td>
+                <td>{{ a['appointment_date'] }}</td>
+                <td>{{ a['appointment_time'] }}</td>
+                <td><span class="badge badge-{{ a['status']|lower }}">{{ a['status'] }}</span></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <div class="icon">📭</div>
+          <p>You have no upcoming appointments.</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  {% include '_footer.html' %}
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Doctors - Admin</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  {% include '_navbar.html' %}
+
+  <div class="admin-layout">
+    {% set active_page = 'doctors' %}
+    {% include '_admin_sidebar.html' %}
+
+    <div class="admin-content">
+      {% include '_flash.html' %}
+      <h1>Manage Doctors</h1>
+
+      <!-- Add Doctor Form -->
+      <div class="dashboard-section">
+        <h2>Add New Doctor</h2>
+        <form method="POST" action="{{ url_for('manage_doctors') }}">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Doctor Name</label>
+              <input type="text" id="name" name="name" placeholder="Dr. John Doe" required>
+            </div>
+            <div class="form-group">
+              <label for="specialization">Specialization</label>
+              <input type="text" id="specialization" name="specialization" placeholder="e.g. Cardiologist" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="experience">Experience (years)</label>
+              <input type="number" id="experience" name="experience" min="0" required>
+            </div>
+            <div class="form-group">
+              <label for="available_days">Available Days</label>
+              <input type="text" id="available_days" name="available_days" placeholder="e.g. Mon, Wed, Fri" required>
+            </div>
+            <div class="form-group">
+              <label for="fee">Consultation Fee (₹)</label>
+              <input type="number" id="fee" name="fee" min="0" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">+ Add Doctor</button>
+        </form>
+      </div>
+
+      <!-- Doctors Table -->
+      <div class="dashboard-section">
+        <h2>All Doctors</h2>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Specialization</th>
+                <th>Experience</th>
+                <th>Available Days</th>
+                <th>Fee</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for doc in doctors %}
+              <tr>
+                <td>{{ doc['id'] }}</td>
+                <td>{{ doc['name'] }}</td>
+                <td>{{ doc['specialization'] }}</td>
+                <td>{{ doc['experience'] }} yrs</td>
+                <td>{{ doc['available_days'] }}</td>
+                <td>₹{{ doc['fee'] }}</td>
+                <td class="action-links">
+                  <button type="button" class="btn btn-outline btn-small"
+                    onclick="openEditModal({{ doc['id'] }}, '{{ doc['name']|escape }}', '{{ doc['specialization']|escape }}', {{ doc['experience'] }}, '{{ doc['available_days']|escape }}', {{ doc['fee'] }})">Edit</button>
+                  <a href="{{ url_for('delete_doctor', doctor_id=doc['id']) }}"
+                     class="btn btn-danger btn-small"
+                     onclick="return confirmAction('Delete this doctor permanently?')">Delete</a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Doctor Modal -->
+  <div class="modal-overlay" id="editModal">
+    <div class="modal-box">
+      <span class="modal-close" onclick="closeEditModal()">&times;</span>
+      <h3>Edit Doctor</h3>
+      <form method="POST" id="editForm" action="">
+        <input type="hidden" id="editDoctorId" name="doctor_id">
+        <div class="form-group">
+          <label for="editName">Name</label>
+          <input type="text" id="editName" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="editSpecialization">Specialization</label>
+          <input type="text" id="editSpecialization" name="specialization" required>
+        </div>
+        <div class="form-group">
+          <label for="editExperience">Experience (years)</label>
+          <input type="number" id="editExperience" name="experience" required>
+        </div>
+        <div class="form-group">
+          <label for="editDays">Available Days</label>
+          <input type="text" id="editDays" name="available_days" required>
+        </div>
+        <div class="form-group">
+          <label for="editFee">Fee (₹)</label>
+          <input type="number" id="editFee" name="fee" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  {% include '_footer.html' %}
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

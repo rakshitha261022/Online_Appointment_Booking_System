@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Patients - Admin</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  {% include '_navbar.html' %}
+
+  <div class="admin-layout">
+    {% set active_page = 'patients' %}
+    {% include '_admin_sidebar.html' %}
+
+    <div class="admin-content">
+      {% include '_flash.html' %}
+      <h1>Manage Patients</h1>
+
+      <div class="dashboard-section">
+        {% if patients %}
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Mobile</th>
+                <th>Email</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for p in patients %}
+              <tr>
+                <td>{{ p['id'] }}</td>
+                <td>{{ p['name'] }}</td>
+                <td>{{ p['age'] }}</td>
+                <td>{{ p['gender'] }}</td>
+                <td>{{ p['mobile'] }}</td>
+                <td>{{ p['email'] }}</td>
+                <td>
+                  <a href="{{ url_for('delete_patient', patient_id=p['id']) }}"
+                     class="btn btn-danger btn-small"
+                     onclick="return confirmAction('Delete this patient and all their appointments?')">Delete</a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+          <div class="empty-state">
+            <div class="icon">🧍</div>
+            <p>No patients registered yet.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  {% include '_footer.html' %}
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

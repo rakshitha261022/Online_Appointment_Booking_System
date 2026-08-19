@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Appointments - Admin</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  {% include '_navbar.html' %}
+
+  <div class="admin-layout">
+    {% set active_page = 'appointments' %}
+    {% include '_admin_sidebar.html' %}
+
+    <div class="admin-content">
+      {% include '_flash.html' %}
+      <h1>Manage Appointments</h1>
+
+      <!-- Search / Filter -->
+      <form class="filter-form" method="GET" action="{{ url_for('manage_appointments') }}">
+        <input type="text" name="patient" placeholder="Search by patient name" value="{{ search_patient }}">
+        <input type="text" name="doctor" placeholder="Search by doctor name" value="{{ search_doctor }}">
+        <input type="date" name="date" value="{{ search_date }}">
+        <button type="submit" class="btn btn-primary btn-small">Search</button>
+        <a href="{{ url_for('manage_appointments') }}" class="btn btn-outline btn-small">Clear</a>
+      </form>
+
+      <div class="dashboard-section">
+        {% if appointments %}
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Problem</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for a in appointments %}
+              <tr>
+                <td>#{{ a['id'] }}</td>
+                <td>{{ a['patient_name'] }}</td>
+                <td>{{ a['doctor_name'] }}</td>
+                <td>{{ a['appointment_date'] }}</td>
+                <td>{{ a['appointment_time'] }}</td>
+                <td>{{ a['problem'] or '-' }}</td>
+                <td><span class="badge badge-{{ a['status']|lower }}">{{ a['status'] }}</span></td>
+                <td class="action-links">
+                  <a href="{{ url_for('update_appointment_status', appointment_id=a['id'], new_status='Accepted') }}" class="btn btn-primary btn-small">Accept</a>
+                  <a href="{{ url_for('update_appointment_status', appointment_id=a['id'], new_status='Rejected') }}" class="btn btn-outline btn-small">Reject</a>
+                  <a href="{{ url_for('update_appointment_status', appointment_id=a['id'], new_status='Completed') }}" class="btn btn-outline btn-small">Complete</a>
+                  <a href="{{ url_for('delete_appointment', appointment_id=a['id']) }}"
+                     class="btn btn-danger btn-small"
+                     onclick="return confirmAction('Delete this appointment?')">Delete</a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+          <div class="empty-state">
+            <div class="icon">📅</div>
+            <p>No appointments found.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  {% include '_footer.html' %}
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

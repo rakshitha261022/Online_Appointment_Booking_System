@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Appointments - CityCare Hospital</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  {% include '_navbar.html' %}
+
+  <div class="container" style="padding-top:40px;">
+    {% include '_flash.html' %}
+
+    <div class="admin-topbar">
+      <h1 style="color:var(--dark-blue);">My Appointments</h1>
+      <a href="{{ url_for('appointment') }}" class="btn btn-primary">+ Book New Appointment</a>
+    </div>
+
+    <div class="dashboard-section">
+      {% if appointments %}
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Doctor</th>
+                <th>Specialization</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for a in appointments %}
+              <tr>
+                <td>#{{ a['id'] }}</td>
+                <td>{{ a['doctor_name'] }}</td>
+                <td>{{ a['specialization'] }}</td>
+                <td>{{ a['appointment_date'] }}</td>
+                <td>{{ a['appointment_time'] }}</td>
+                <td><span class="badge badge-{{ a['status']|lower }}">{{ a['status'] }}</span></td>
+                <td>
+                  {% if a['status'] in ['Pending', 'Accepted'] %}
+                    <a href="{{ url_for('cancel_appointment', appointment_id=a['id']) }}"
+                       class="btn btn-danger btn-small"
+                       onclick="return confirmAction('Are you sure you want to cancel this appointment?')">Cancel</a>
+                  {% else %}
+                    &mdash;
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <div class="icon">📭</div>
+          <p>You haven't booked any appointments yet.</p>
+          <br>
+          <a href="{{ url_for('appointment') }}" class="btn btn-primary">Book Your First Appointment</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  {% include '_footer.html' %}
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

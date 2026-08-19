@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - CityCare Hospital</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  {% include '_navbar.html' %}
+
+  <div class="admin-layout">
+    {% set active_page = 'dashboard' %}
+    {% include '_admin_sidebar.html' %}
+
+    <div class="admin-content">
+      {% include '_flash.html' %}
+      <h1>Admin Dashboard</h1>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🧍</div>
+          <div class="stat-info">
+            <h3>{{ total_patients }}</h3>
+            <p>Total Patients</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🧑‍⚕️</div>
+          <div class="stat-info">
+            <h3>{{ total_doctors }}</h3>
+            <p>Total Doctors</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📅</div>
+          <div class="stat-info">
+            <h3>{{ total_appointments }}</h3>
+            <p>Total Appointments</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📌</div>
+          <div class="stat-info">
+            <h3>{{ today_appointments }}</h3>
+            <p>Today's Appointments</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <h2 style="color:var(--dark-blue); margin-bottom:16px;">Appointments by Status</h2>
+        <canvas id="statusChart" width="600" height="300" style="max-width:100%;"></canvas>
+      </div>
+    </div>
+  </div>
+
+  {% include '_footer.html' %}
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/chart.js') }}"></script>
+  <script>
+    const labels = [{% for s in status_counts %}"{{ s['status'] }}",{% endfor %}];
+    const values = [{% for s in status_counts %}{{ s['cnt'] }},{% endfor %}];
+    window.addEventListener("load", function () {
+      if (labels.length > 0) {
+        drawStatusChart("statusChart", labels, values);
+      }
+    });
+  </script>
+</body>
+</html>

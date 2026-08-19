@@ -1,0 +1,8 @@
+<div class="admin-sidebar">
+  <h3>Admin Panel</h3>
+  <a href="{{ url_for('admin_dashboard') }}" class="{{ 'active' if active_page == 'dashboard' else '' }}">📊 Dashboard</a>
+  <a href="{{ url_for('manage_doctors') }}" class="{{ 'active' if active_page == 'doctors' else '' }}">🧑‍⚕️ Manage Doctors</a>
+  <a href="{{ url_for('manage_patients') }}" class="{{ 'active' if active_page == 'patients' else '' }}">🧍 Manage Patients</a>
+  <a href="{{ url_for('manage_appointments') }}" class="{{ 'active' if active_page == 'appointments' else '' }}">📅 Manage Appointments</a>
+  <a href="{{ url_for('admin_logout') }}">🚪 Logout</a>
+</div>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CityCare Hospital - Online Appointment Booking</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  {% include '_navbar.html' %}
+  {% include '_flash.html' %}
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-text">
+        <h1>Your Health, Our Priority</h1>
+        <p>Book appointments with our expert doctors online — anytime, anywhere. Fast, simple, and reliable healthcare booking for you and your family.</p>
+        <div class="hero-buttons">
+          <a href="{{ url_for('doctors') }}" class="btn btn-primary">Find a Doctor</a>
+          <a href="{{ url_for('register') }}" class="btn btn-outline">Get Started</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="icon-circle">🏥</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="section bg-white">
+    <div class="container">
+      <div class="section-title">
+        <h2>About CityCare Hospital</h2>
+        <p>Trusted healthcare, delivered with compassion.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="icon">🩺</div>
+          <h3>Expert Doctors</h3>
+          <p>Our team includes highly qualified and experienced specialists across all major departments.</p>
+        </div>
+        <div class="about-card">
+          <div class="icon">⏱️</div>
+          <h3>24/7 Availability</h3>
+          <p>Emergency and outpatient services available round the clock for your convenience.</p>
+        </div>
+        <div class="about-card">
+          <div class="icon">💻</div>
+          <h3>Easy Online Booking</h3>
+          <p>Book, manage, and track your appointments online in just a few clicks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Services</h2>
+        <p>Comprehensive care across multiple specializations.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="icon">🧑‍⚕️</div>
+          <h4>General Physician</h4>
+        </div>
+        <div class="service-card">
+          <div class="icon">🦷</div>
+          <h4>Dental Care</h4>
+        </div>
+        <div class="service-card">
+          <div class="icon">❤️</div>
+          <h4>Cardiology</h4>
+        </div>
+        <div class="service-card">
+          <div class="icon">🧠</div>
+          <h4>Neurology</h4>
+        </div>
+        <div class="service-card">
+          <div class="icon">🧴</div>
+          <h4>Dermatology</h4>
+        </div>
+        <div class="service-card">
+          <div class="icon">🦴</div>
+          <h4>Orthopedics</h4>
+        </div>
+        <div class="service-card">
+          <div class="icon">👶</div>
+          <h4>Pediatrics</h4>
+        </div>
+        <div class="service-card">
+          <div class="icon">👩</div>
+          <h4>Gynecology</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call To Action -->
+  <section class="section bg-white">
+    <div class="container" style="text-align:center;">
+      <div class="section-title">
+        <h2>Ready to Book Your Appointment?</h2>
+        <p>Join thousands of patients who trust CityCare Hospital for their healthcare needs.</p>
+      </div>
+      <a href="{{ url_for('doctors') }}" class="btn btn-primary">View Our Doctors</a>
+    </div>
+  </section>
+
+  {% include '_footer.html' %}
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Appointment - CityCare Hospital</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  {% include '_navbar.html' %}
+  {% include '_flash.html' %}
+
+  <div class="form-wrapper wide">
+    <h2>Book an Appointment</h2>
+    <p class="form-subtitle">Select a doctor, date and time that works for you</p>
+
+    <form method="POST" action="{{ url_for('appointment') }}" onsubmit="return validateAppointmentForm()">
+      <div class="form-group">
+        <label for="doctor_id">Select Doctor</label>
+        <select id="doctor_id" name="doctor_id" required>
+          <option value="" disabled {% if not selected_doctor_id %}selected{% endif %}>-- Choose a Doctor --</option>
+          {% for doc in doctors %}
+            <option value="{{ doc['id'] }}" {% if selected_doctor_id|string == doc['id']|string %}selected{% endif %}>
+              {{ doc['name'] }} ({{ doc['specialization'] }}) - ₹{{ doc['fee'] }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="appointment_date">Appointment Date</label>
+          <input type="date" id="appointment_date" name="appointment_date" required>
+        </div>
+        <div class="form-group">
+          <label for="appointment_time">Appointment Time</label>
+          <input type="time" id="appointment_time" name="appointment_time" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="problem">Problem Description</label>
+        <textarea id="problem" name="problem" rows="4" placeholder="Briefly describe your symptoms or reason for visit"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Confirm Appointment</button>
+    </form>
+  </div>
+
+  {% include '_footer.html' %}
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
